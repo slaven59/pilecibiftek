@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PilećiBiftek · apsolutno ništa</title>
+  <meta name="description" content="Dobrodošli na PilećiBiftek.com — na ovom websajtu ćete naći bukvalno ništa. Kontaktirajte nas za pomoć.">
+  <!-- Google Fonts: quirky & readable -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fef7e8;
+      background-image: radial-gradient(circle at 10% 30%, rgba(255,215,150,0.2) 2%, transparent 2.5%),
+                        radial-gradient(circle at 85% 70%, rgba(230,180,100,0.15) 1.8%, transparent 2%);
+      background-size: 48px 48px, 32px 32px;
+      font-family: 'Inter', sans-serif;
+      color: #2c2418;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* header / nav area with the logo (url display) */
+    .top-bar {
+      padding: 28px 0 12px 0;
+      border-bottom: 2px dashed #e2c7a1;
+      margin-bottom: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .site-url {
+      font-family: 'JetBrains Mono', monospace;
+      background: #fff0df;
+      padding: 8px 18px;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      color: #b45f2b;
+      border: 1px solid #f0cfaa;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      box-shadow: inset 0 1px 1px rgba(0,0,0,0.02), 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .site-url span {
+      font-weight: 700;
+      color: #8a4b1c;
+    }
+
+    .brand {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #c25e2a, #a04418);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+    }
+
+    /* main hero card (the "ništa" message) */
+    .nothing-hero {
+      background: #ffffffdd;
+      backdrop-filter: blur(3px);
+      border-radius: 64px;
+      padding: 48px 36px;
+      margin: 20px 0 48px 0;
+      text-align: center;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.05);
+      border: 1px solid #ffe2bb;
+      transition: all 0.2s;
+    }
+
+    .welcome-badge {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      background: #f0dbc2;
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 40px;
+      color: #a55628;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .nothing-hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      color: #2f241b;
+    }
+
+    .highlight-nothing {
+      background: linear-gradient(120deg, #ffdfb8, #ffcd9a);
+      padding: 0 12px;
+      border-radius: 60px;
+      display: inline-block;
+    }
+
+    .nothing-description {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #674a2c;
+      margin-bottom: 28px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .nothing-quote {
+      font-size: 1rem;
+      color: #aa7a4a;
+      background: #fef3e6;
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: 60px;
+      font-family: monospace;
+    }
+
+    /* contact card */
+    .contact-card {
+      background: #ffffffea;
+      border-radius: 48px;
+      padding: 40px 36px;
+      margin: 30px 0 48px 0;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+      border: 1px solid #f0dbbc;
+    }
+
+    .contact-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .contact-title span {
+      background: #fae6cf;
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff7ef;
+      padding: 28px 24px;
+      border-radius: 36px;
+      margin-top: 12px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 1.05rem;
+    }
+
+    .contact-icon {
+      font-size: 1.8rem;
+    }
+
+    .contact-item a {
+      color: #b7571f;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed #e1bc8e;
+    }
+
+    .contact-item a:hover {
+      color: #923d0a;
+      border-bottom-style: solid;
+    }
+
+    .phone-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      background: #e7d5bd;
+      padding: 6px 14px;
+      border-radius: 40px;
+      letter-spacing: 0.5px;
+    }
+
+    /* little footer / extra nothing */
+    .footer-note {
+      margin-top: 60px;
+      margin-bottom: 40px;
+      text-align: center;
+      padding: 20px 0;
+      border-top: 1px dashed #e6cfae;
+      font-size: 0.85rem;
+      color: #b18554;
+    }
+
+    .funny-note {
+      font-style: italic;
+      margin-top: 12px;
+      font-size: 0.8rem;
+    }
+
+    /* responsive touches */
+    @media (max-width: 700px) {
+      .nothing-hero h1 {
+        font-size: 2.2rem;
+      }
+      .nothing-description {
+        font-size: 1.2rem;
+      }
+      .contact-details {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .top-bar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .container {
+        padding: 0 20px;
+      }
+      .contact-card {
+        padding: 28px 22px;
+      }
+    }
+
+    /* button / optional micro interaction */
+    .fake-btn {
+      display: inline-block;
+      background: #f3e1ca;
+      color: #764d28;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: 0.1s linear;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- top area: logo and URL display (pilecibiftek.com prominently) -->
+    <div class="top-bar">
+      <div class="brand">🍗 PilećiBiftek</div>
+      <div class="site-url">
+        🔗 <span>https://pilecibiftek.com</span> — zvanična adresa ničega
+      </div>
+    </div>
+
+    <!-- Main "ništa" message (exactly as requested) -->
+    <div class="nothing-hero">
+      <div class="welcome-badge">✨ dobrodošli u večito ništa ✨</div>
+      <h1>
+        Dobro došli na <span class="highlight-nothing">PilećiBiftek.com</span>
+      </h1>
+      <div class="nothing-description">
+        🍂 na ovom websajtu ćete naći <strong>bukvalno ništa</strong> 🍂
+      </div>
+      <div class="nothing-quote">
+        ⚡ apsolutna praznina, nula sadržaja, elegantno ništavilo ⚡
+      </div>
+    </div>
+
+    <!-- Contact section with the exact email + phone -->
+    <div class="contact-card">
+      <div class="contact-title">
+        📞 Potrebna pomoć? Kontaktirajte nas
+        <span>odgovaramo 24/7 (ništa)</span>
+      </div>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <strong>Email podrška:</strong><br>
+            <a href="mailto:piletinabifteka@gmail.cam">piletinabifteka@gmail.cam</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <strong>Telefon (samo za ništa):</strong><br>
+            <span class="phone-number">067-6767-67</span>
+          </div>
+        </div>
+        <div class="fake-btn">
+          🕊️ podrška za ništa
+        </div>
+      </div>
+      <p style="margin-top: 28px; font-size: 0.85rem; color: #a86937; text-align: center; background: #fcf0e2; padding: 12px; border-radius: 60px;">
+        ⚠️ Napomena: pošto na sajtu nema apsolutno ničega, pomoć se odnosi na pitanja o ništavilu. Vaša pitanja će biti ignorisana sa pažnjom.
+      </p>
+    </div>
+
+    <!-- Extra fun: join the 'nothing' movement with original credits & thank you message -->
+    <div class="footer-note">
+      <p><strong>Hvala vam na poseti</strong> —  bez vas bi ovo ništa bilo još ništavnije 🙃</p>
+      <p class="funny-note">
+        🍗 PilećiBiftek.com — garantujemo potpunu prazninu, bez lažnih sadržaja.<br>
+        Sajt optimizovan za Ništa® i večiti mir.
+      </p>
+      <p style="margin-top: 16px;">
+        ✨ <em>“Najbolji sajt koji ne radi ništa”</em> —匿名 korisnik
+      </p>
+    </div>
+  </div>
+
+  <!-- tiny interactive script: simulate nothing but with a console respect & fun click on contact info doesn’t disturb -->
+  <script>
+    (function() {
+      // Ensure the url / brand matches https://pilecibiftek.com in console as a joke.
+      console.log("🍗 PilećiBiftek | https://pilecibiftek.com — Dobro došli na sajt koji sadrži bukvalno ništa.");
+      console.log("📞 Kontakt: piletinabifteka@gmail.cam | 067-6767-67 — hvala na poseti.");
+
+      // add interactive but harmless fun: hover effect on contact items, no redirects forced.
+      const emailLink = document.querySelector('a[href^="mailto:piletinabifteka@gmail.cam"]');
+      const phoneElement = document.querySelector('.phone-number');
+      
+      if(emailLink) {
+        emailLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          alert("✉️ Hvala na interesovanju! Pošto na sajtu nema ničega, ovaj email je u stvari prazan sandučić. (Demo interakcija)\nAli možete nam pisati: piletinabifteka@gmail.cam");
+          // but also let it maybe open? Actually we prevent default, but show message. 
+          // For usability we keep message only, but user can copy.
+        });
+      }
+      
+      if(phoneElement) {
+        phoneElement.style.cursor = 'pointer';
+        phoneElement.addEventListener('click', () => {
+          alert("📞 Broj 067-6767-67 je većito slobodan – jer niko ne zove za ništa. Hvala na poseti!");
+        });
+      }
+      
+      // also make "hvala vam na poseti" gentle effect
+      const thankMessage = document.querySelector('.footer-note p:first-child');
+      if(thankMessage) {
+        thankMessage.style.transition = '0.2s';
+        thankMessage.addEventListener('mouseenter', () => {
+          thankMessage.style.opacity = '0.9';
+          thankMessage.style.transform = 'scale(1.01)';
+        });
+        thankMessage.addEventListener('mouseleave', () => {
+          thankMessage.style.opacity = '1';
+          thankMessage.style.transform = 'scale(1)';
+        });
+      }
+      
+      // additional: show the url in title attr on brand (fun detail)
+      const brandDiv = document.querySelector('.brand');
+      if(brandDiv) {
+        brandDiv.setAttribute('title', 'https://pilecibiftek.com — vrhunsko ništa');
+      }
+    })();
+  </script>
+</body>
+</html>
